@@ -1,0 +1,330 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    --font-arabic: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Light Theme Tokens */
+    --bg-canvas: #f4f6fb;
+    --bg-surface: #ffffff;
+    --bg-elevated: #eef1f7;
+    --bg-hover: #e4e9f2;
+    --bg-tooltip: rgba(255, 255, 255, 0.96);
+
+    --border-subtle: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.16);
+
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+
+    /* Primary Brand: Violet + Emerald */
+    --brand-violet: #7c3aed;
+    --brand-violet-hover: #6d28d9;
+    --brand-violet-soft: rgba(124, 58, 237, 0.10);
+    --brand-violet-text: #6d28d9;
+    --brand-violet-border: rgba(124, 58, 237, 0.24);
+
+    --accent: #059669;
+    --accent-hover: #047857;
+    --accent-soft: rgba(5, 150, 105, 0.10);
+    --accent-text: #047857;
+    --accent-border: rgba(5, 150, 105, 0.24);
+
+    /* Secondary Semantic Accents */
+    --tone-cyan: #0891b2;
+    --tone-cyan-soft: rgba(8, 145, 178, 0.10);
+    --tone-cyan-border: rgba(8, 145, 178, 0.22);
+
+    --tone-blue: #2563eb;
+    --tone-blue-soft: rgba(37, 99, 235, 0.10);
+    --tone-blue-border: rgba(37, 99, 235, 0.22);
+
+    --tone-rose: #e11d48;
+    --tone-rose-soft: rgba(225, 29, 72, 0.10);
+    --tone-rose-border: rgba(225, 29, 72, 0.22);
+
+    --tone-amber: #d97706;
+    --tone-amber-soft: rgba(217, 119, 6, 0.11);
+    --tone-amber-border: rgba(217, 119, 6, 0.24);
+
+    /* Heatmap Ember Ramp (Light) */
+    --heat-0: #e8ecf3;
+    --heat-1: #fde68a;
+    --heat-2: #fdba74;
+    --heat-3: #fb923c;
+    --heat-4: #ea580c;
+
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.03);
+    --shadow-popover: 0 12px 32px rgba(15, 23, 42, 0.12);
+  }
+
+  .dark {
+    /* Dark Theme Tokens (Default — Deep Obsidian Slate) */
+    --bg-canvas: #080a10;
+    --bg-surface: #10131c;
+    --bg-elevated: #171b27;
+    --bg-hover: #1e2433;
+    --bg-tooltip: rgba(16, 19, 28, 0.94);
+
+    --border-subtle: rgba(248, 250, 252, 0.07);
+    --border-strong: rgba(248, 250, 252, 0.14);
+
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    /* Primary Brand: Violet + Emerald */
+    --brand-violet: #8b5cf6;
+    --brand-violet-hover: #7c3aed;
+    --brand-violet-soft: rgba(139, 92, 246, 0.15);
+    --brand-violet-text: #a78bfa;
+    --brand-violet-border: rgba(139, 92, 246, 0.30);
+
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --accent-soft: rgba(16, 185, 129, 0.13);
+    --accent-text: #34d399;
+    --accent-border: rgba(16, 185, 129, 0.28);
+
+    /* Secondary Semantic Accents */
+    --tone-cyan: #22d3ee;
+    --tone-cyan-soft: rgba(34, 211, 238, 0.12);
+    --tone-cyan-border: rgba(34, 211, 238, 0.26);
+
+    --tone-blue: #3b82f6;
+    --tone-blue-soft: rgba(59, 130, 246, 0.14);
+    --tone-blue-border: rgba(59, 130, 246, 0.28);
+
+    --tone-rose: #f43f5e;
+    --tone-rose-soft: rgba(244, 63, 94, 0.13);
+    --tone-rose-border: rgba(244, 63, 94, 0.26);
+
+    --tone-amber: #f59e0b;
+    --tone-amber-soft: rgba(245, 158, 11, 0.14);
+    --tone-amber-border: rgba(245, 158, 11, 0.28);
+
+    /* Heatmap Ember Ramp (Dark — Amber/Ember) */
+    --heat-0: #191d27;
+    --heat-1: #5c2d16;
+    --heat-2: #9a3f12;
+    --heat-3: #d96b14;
+    --heat-4: #f97316;
+
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px rgba(0, 0, 0, 0.24);
+    --shadow-popover: 0 16px 38px rgba(0, 0, 0, 0.55);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    color-scheme: dark;
+    overflow-x: clip;
+  }
+
+  html:not(.dark) {
+    color-scheme: light;
+  }
+
+  html[dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+    background-image:
+      radial-gradient(ellipse 65% 42% at 18% 0%, rgba(139, 92, 246, 0.075), transparent 65%),
+      radial-gradient(ellipse 50% 36% at 88% 4%, rgba(16, 185, 129, 0.05), transparent 65%);
+    background-attachment: fixed;
+  }
+
+  html[dir="rtl"] body {
+    letter-spacing: 0;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Unified Bento Card Surfaces */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-card-interactive {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: var(--border-strong);
+}
+
+.surface-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.border-subtle {
+  border-color: var(--border-subtle);
+}
+
+.border-strong {
+  border-color: var(--border-strong);
+}
+
+/* Subtle top/edge accent tones matching KPI Bento cards */
+.kpi-accent-violet {
+  border-color: var(--brand-violet-border);
+  background-image: linear-gradient(180deg, rgba(139, 92, 246, 0.08) 0%, transparent 48%);
+}
+.kpi-accent-emerald {
+  border-color: var(--accent-border);
+  background-image: linear-gradient(180deg, rgba(16, 185, 129, 0.07) 0%, transparent 48%);
+}
+.kpi-accent-cyan {
+  border-color: var(--tone-cyan-border);
+  background-image: linear-gradient(180deg, rgba(34, 211, 238, 0.07) 0%, transparent 48%);
+}
+.kpi-accent-blue {
+  border-color: var(--tone-blue-border);
+  background-image: linear-gradient(180deg, rgba(59, 130, 246, 0.07) 0%, transparent 48%);
+}
+.kpi-accent-amber {
+  border-color: var(--tone-amber-border);
+  background-image: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, transparent 48%);
+}
+.kpi-accent-rose {
+  border-color: var(--tone-rose-border);
+  background-image: linear-gradient(180deg, rgba(244, 63, 94, 0.07) 0%, transparent 48%);
+}
+
+html:not(.dark) .kpi-accent-violet {
+  background-image: linear-gradient(180deg, rgba(124, 58, 237, 0.045) 0%, transparent 45%);
+}
+html:not(.dark) .kpi-accent-emerald {
+  background-image: linear-gradient(180deg, rgba(5, 150, 105, 0.045) 0%, transparent 45%);
+}
+html:not(.dark) .kpi-accent-cyan {
+  background-image: linear-gradient(180deg, rgba(8, 145, 178, 0.045) 0%, transparent 45%);
+}
+html:not(.dark) .kpi-accent-blue {
+  background-image: linear-gradient(180deg, rgba(37, 99, 235, 0.045) 0%, transparent 45%);
+}
+html:not(.dark) .kpi-accent-amber {
+  background-image: linear-gradient(180deg, rgba(217, 119, 6, 0.05) 0%, transparent 45%);
+}
+html:not(.dark) .kpi-accent-rose {
+  background-image: linear-gradient(180deg, rgba(225, 29, 72, 0.045) 0%, transparent 45%);
+}
+
+.font-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-active-pill {
+  background: linear-gradient(90deg, var(--brand-violet-soft), rgba(16, 185, 129, 0.06));
+  color: var(--brand-violet-text);
+  border: 1px solid var(--brand-violet-border);
+}
+
+html[dir="rtl"] .nav-active-pill {
+  background: linear-gradient(270deg, var(--brand-violet-soft), rgba(16, 185, 129, 0.06));
+}
+
+.brand-mark-gradient {
+  background: linear-gradient(135deg, var(--brand-violet), var(--accent));
+}
+
+/* Keep SVG plot regions immune to RTL mirroring glitches */
+.chart-plot-ltr {
+  direction: ltr;
+}
+
+/* Smooth view entry transition (compositor-only) */
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-enter {
+  animation: viewEnter 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-view-enter {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.44);
+}
+
+/* Print layout for financial and yearly reports */
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body,
+  html {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+  .surface-card,
+  .surface-card-interactive {
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+}

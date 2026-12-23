@@ -1,0 +1,6 @@
+{
+  "name": "Horizon 2027 — Personal Life OS",
+  "description": "A complete bilingual (English & Arabic RTL) 2027 personal life operating system for annual goals, daily planning, habits, career & financial research, Qissah & Zol projects, finances, health, and yearly reviews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
